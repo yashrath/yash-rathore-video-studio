@@ -9,7 +9,7 @@ permissions:
 jobs:
   render:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -17,11 +17,10 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
       - name: Install dependencies
-        run: npm install
+        run: npm install --no-audit --no-fund
       - name: Render 1080x1920 MP4
-        run: npm run render:test
+        run: npx remotion render src/index.tsx CountUp out/count-up-test.mp4 --codec=h264 --crf=18
       - name: Upload preview artifact
         uses: actions/upload-artifact@v4
         with:
